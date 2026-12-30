@@ -258,6 +258,8 @@ struct UXCodeTextViewRepresentable : UXViewRepresentable {
 
       let scrollView = NSScrollView()
       scrollView.hasVerticalScroller = hasVerticalScroller
+      // Its opaque default would sit behind a clear or translucent custom color.
+      scrollView.drawsBackground = customBackgroundColor == nil
       scrollView.documentView = textView
         if #available(macOS 11.0, *) {
             scrollView.additionalSafeAreaInsets = .init(top: inset.height, left: 0, bottom: inset.height, right: 0)
@@ -286,6 +288,7 @@ struct UXCodeTextViewRepresentable : UXViewRepresentable {
         textView.textContainer?.lineFragmentPadding = inset.width * 2
         textView.scrollViewDidResize(scrollView)
         scrollView.hasVerticalScroller = hasVerticalScroller
+      scrollView.drawsBackground = customBackgroundColor == nil
       updateTextView(textView)
     }
   #else // iOS etc
